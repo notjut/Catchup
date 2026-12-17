@@ -92,6 +92,8 @@ body[data-view="franchise"] .search{display:none}
 .tonight{display:grid;grid-template-columns:116px 1fr;gap:18px;align-items:stretch;padding:18px 0 22px;border-bottom:1px solid var(--line)}
 .tonight .post{aspect-ratio:2/3;max-width:100%;border-radius:2px;overflow:hidden;position:relative;background:var(--surface-2);box-shadow:var(--shadow)}
 .tonight .body{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.tonight .actions .btn{max-width:100%;min-width:0}
+.tonight .actions .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tonight h2{margin:4px 0 0;font-size:clamp(2.1rem,7vw,3.6rem);font-weight:900;text-wrap:balance}
 .tonight .why{color:var(--muted);font-size:.92rem;max-width:56ch;margin:0}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -247,6 +249,53 @@ body[data-view="library"] .toast{bottom:calc(20px + env(safe-area-inset-bottom,0
 body.sheet-open .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px)}
 body.sheet-open .toast.show{transform:translate(-50%,0)}
 
+
+/* ---------- coming up strip ---------- */
+.strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.strip::-webkit-scrollbar{display:none}
+.cc{flex:0 0 196px;display:grid;align-content:start;gap:1px;padding:12px 14px 13px;border:1px solid var(--line);border-radius:3px;background:var(--surface);min-width:0;transition:border-color .12s}
+.cc:hover{border-color:var(--line-strong)}
+.cc-days{font-family:var(--display);font-size:2.8rem;font-weight:900;line-height:.85}
+.cc-days small{font-family:var(--body);font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.cc-t{font-weight:600;font-size:.9rem;margin-top:8px;line-height:1.2;overflow-wrap:anywhere}
+.cc-f{font-size:.76rem;color:var(--muted)}
+.cc-go{margin-top:8px;font-size:.74rem;font-weight:700;color:var(--ketchup)}
+.cc-go.ok{color:var(--mustard)}
+/* ---------- marathons ---------- */
+.mrow{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;transition:background .12s}
+.mrow:hover{background:var(--surface)}
+.mrow{padding-bottom:26px}
+.mrow>span:first-child{min-width:0}
+.mrow .name{display:block;font-family:var(--display);font-size:1.45rem;font-weight:700;line-height:1;text-wrap:balance}
+.mrow .sub{display:block;font-size:.8rem;color:var(--muted);margin-top:5px}
+.pace{position:relative;height:6px;background:var(--surface-2);grid-column:1/-1;margin-top:8px}
+.pace .you{position:absolute;left:0;top:0;height:100%;background:var(--ketchup);transition:width .3s}
+.pace .line{position:absolute;top:-5px;width:2px;height:16px;background:var(--ink)}
+.pace .line::after{content:"pace";position:absolute;top:17px;left:-12px;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mrow.done .you{background:var(--mustard)}
+.chip{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:2px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.chip.good{background:var(--mustard);color:var(--mustard-ink)}
+.chip.bad{background:var(--ketchup);color:#fff}
+.fr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mstat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.84rem}
+.mstat .pace{grid-column:auto;width:140px;margin:0}
+/* ---------- share + import sheets ---------- */
+.sharebox{display:grid;gap:12px}
+.sharebox img{width:100%;max-height:58vh;object-fit:contain;display:block;border-radius:3px;background:var(--surface-2)}
+.nf-list{display:grid;gap:4px;max-height:38vh;overflow:auto;margin:10px 0;padding-right:4px}
+.nf-list label{display:flex;gap:10px;align-items:center;font-size:.9rem;padding:4px 0;min-width:0}
+.nf-list label b{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.nf-list label span{color:var(--muted);font-size:.76rem;margin-left:auto;white-space:nowrap}
+.nf-list input{width:18px;height:18px;accent-color:var(--ketchup);flex:0 0 auto}
+.field{display:grid;gap:6px;margin:12px 0}
+input[type=date]{background:var(--surface-2);border:1px solid var(--line-strong);color:var(--ink);padding:9px 10px;border-radius:3px;font:inherit;max-width:240px}
+.provs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.prov{font-size:.74rem;font-weight:600;padding:3px 8px;border:1px solid var(--line-strong);border-radius:2px}
+.sheet h3.d small{display:block;font-family:var(--body);font-size:.8rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);margin-top:6px}
+.help{font-size:.84rem;color:var(--muted);margin:0 0 8px}
+.help b{color:var(--ink);font-weight:600}
 .hap{position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -257,6 +306,7 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 13v6h14v-6"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-bottle" viewBox="0 0 22 30"><path d="M8 0h6v3H8z" fill="currentColor"/><path d="M7 3h8l1 3H6z" fill="currentColor" opacity=".7"/><path d="M6 6h10v3H6z" fill="currentColor"/><rect x="4" y="9" width="14" height="21" rx="4" fill="#e2262e"/><rect x="6.5" y="15" width="9" height="8" rx="1" fill="currentColor"/></symbol>
 </svg>
@@ -269,7 +319,7 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
     <div class="top-title d" id="topTitle"></div>
     <div class="search" id="searchWrap">
       <svg aria-hidden="true"><use href="#i-search"/></svg>
-      <input id="q" type="search" placeholder="Search 66 franchises, 400 titles" autocomplete="off" aria-label="Search" aria-expanded="false" aria-controls="results">
+      <input id="q" type="search" placeholder="Search 66 franchises, 411 titles" autocomplete="off" aria-label="Search" aria-expanded="false" aria-controls="results">
       <button class="clear" id="qClear" aria-label="Clear search"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
       <div class="results" id="results" role="listbox"></div>
     </div>
@@ -287,11 +337,11 @@ body.sheet-open .toast.show{transform:translate(-50%,0)}
 <script>
 const F=[
 {id:'mcu',name:'Marvel Cinematic Universe',hue:0,note:'Story order follows the official Disney+ timeline, which is why Captain America and Captain Marvel jump ahead of Iron Man.',items:[
-['Captain America: The First Avenger','2011-07',80,'m'],['Captain Marvel','2019-03',79,'m','Captain Marvel (film)'],['Iron Man','2008-05',94,'m','Iron Man (2008 film)'],['Iron Man 2','2010-05',72,'m'],['The Incredible Hulk','2008-06',67,'m','The Incredible Hulk (film)'],['Thor','2011-05',77,'m','Thor (film)'],['The Avengers','2012-05',91,'m','The Avengers (2012 film)'],['Iron Man 3','2013-05',79,'m'],['Thor: The Dark World','2013-11',66,'m'],['Captain America: The Winter Soldier','2014-04',90,'m'],['Guardians of the Galaxy','2014-08',92,'m','Guardians of the Galaxy (film)'],['Guardians of the Galaxy Vol. 2','2017-05',85,'m'],['Avengers: Age of Ultron','2015-05',76,'m'],['Ant-Man','2015-07',83,'m','Ant-Man (film)'],['Captain America: Civil War','2016-05',90,'m'],['Black Widow','2021-07',79,'m','Black Widow (2021 film)'],['Black Panther','2018-02',96,'m','Black Panther (film)'],['Spider-Man: Homecoming','2017-07',92,'m'],['Doctor Strange','2016-11',89,'m','Doctor Strange (2016 film)'],['Thor: Ragnarok','2017-11',93,'m'],['Ant-Man and the Wasp','2018-07',87,'m'],['Avengers: Infinity War','2018-04',85,'m'],['Avengers: Endgame','2019-04',94,'m'],['Loki','2021-06',92,'t','Loki (TV series)'],['WandaVision','2021-01',91,'t'],['The Falcon and the Winter Soldier','2021-03',86,'t'],['Shang-Chi and the Legend of the Ten Rings','2021-09',91,'m'],['Eternals','2021-11',47,'m','Eternals (film)'],['Spider-Man: No Way Home','2021-12',93,'m'],['Hawkeye','2021-11',92,'t','Hawkeye (miniseries)'],['Moon Knight','2022-03',86,'t','Moon Knight (miniseries)'],['Doctor Strange in the Multiverse of Madness','2022-05',73,'m'],['Ms. Marvel','2022-06',98,'t','Ms. Marvel (miniseries)'],['Thor: Love and Thunder','2022-07',63,'m'],['She-Hulk: Attorney at Law','2022-08',79,'t'],['Black Panther: Wakanda Forever','2022-11',83,'m'],['Ant-Man and the Wasp: Quantumania','2023-02',46,'m'],['Guardians of the Galaxy Vol. 3','2023-05',82,'m'],['Secret Invasion','2023-06',53,'t','Secret Invasion (miniseries)'],['The Marvels','2023-11',62,'m'],['Echo','2024-01',69,'t','Echo (miniseries)'],['Deadpool & Wolverine','2024-07',78,'m'],['Agatha All Along','2024-09',86,'t'],['Captain America: Brave New World','2025-02',48,'m'],['Daredevil: Born Again','2025-03',86,'t'],['Thunderbolts*','2025-05',88,'m'],['Ironheart','2025-06',75,'t','Ironheart (miniseries)'],['The Fantastic Four: First Steps','2025-07',87,'m'],['Spider-Man: Brand New Day','2026-07',null,'m'],['Avengers: Doomsday','2026-12',null,'m']]},
+['Captain America: The First Avenger','2011-07',80,'m'],['Captain Marvel','2019-03',79,'m','Captain Marvel (film)'],['Iron Man','2008-05',94,'m','Iron Man (2008 film)'],['Iron Man 2','2010-05',72,'m'],['The Incredible Hulk','2008-06',67,'m','The Incredible Hulk (film)'],['Thor','2011-05',77,'m','Thor (film)'],['The Avengers','2012-05',91,'m','The Avengers (2012 film)'],['Iron Man 3','2013-05',79,'m'],['Thor: The Dark World','2013-11',66,'m'],['Captain America: The Winter Soldier','2014-04',90,'m'],['Guardians of the Galaxy','2014-08',92,'m','Guardians of the Galaxy (film)'],['Guardians of the Galaxy Vol. 2','2017-05',85,'m'],['Avengers: Age of Ultron','2015-05',76,'m'],['Ant-Man','2015-07',83,'m','Ant-Man (film)'],['Captain America: Civil War','2016-05',90,'m'],['Black Widow','2021-07',79,'m','Black Widow (2021 film)'],['Black Panther','2018-02',96,'m','Black Panther (film)'],['Spider-Man: Homecoming','2017-07',92,'m'],['Doctor Strange','2016-11',89,'m','Doctor Strange (2016 film)'],['Thor: Ragnarok','2017-11',93,'m'],['Ant-Man and the Wasp','2018-07',87,'m'],['Avengers: Infinity War','2018-04',85,'m'],['Avengers: Endgame','2019-04',94,'m'],['Loki','2021-06',92,'t','Loki (TV series)'],['WandaVision','2021-01',91,'t'],['The Falcon and the Winter Soldier','2021-03',86,'t'],['Shang-Chi and the Legend of the Ten Rings','2021-09',91,'m'],['Eternals','2021-11',47,'m','Eternals (film)'],['Spider-Man: No Way Home','2021-12',93,'m'],['Hawkeye','2021-11',92,'t','Hawkeye (miniseries)'],['Moon Knight','2022-03',86,'t','Moon Knight (miniseries)'],['Doctor Strange in the Multiverse of Madness','2022-05',73,'m'],['Ms. Marvel','2022-06',98,'t','Ms. Marvel (miniseries)'],['Thor: Love and Thunder','2022-07',63,'m'],['She-Hulk: Attorney at Law','2022-08',79,'t'],['Black Panther: Wakanda Forever','2022-11',83,'m'],['Ant-Man and the Wasp: Quantumania','2023-02',46,'m'],['Guardians of the Galaxy Vol. 3','2023-05',82,'m'],['Secret Invasion','2023-06',53,'t','Secret Invasion (miniseries)'],['The Marvels','2023-11',62,'m'],['Echo','2024-01',69,'t','Echo (miniseries)'],['Deadpool & Wolverine','2024-07',78,'m'],['Agatha All Along','2024-09',86,'t'],['Captain America: Brave New World','2025-02',48,'m'],['Daredevil: Born Again','2025-03',86,'t'],['Thunderbolts*','2025-05',88,'m'],['Ironheart','2025-06',75,'t','Ironheart (miniseries)'],['The Fantastic Four: First Steps','2025-07',87,'m'],['Wonder Man','2026-01',91,'t','Wonder Man (TV series)'],['The Punisher: One Last Kill','2026-05',73,'m'],['Spider-Man: Brand New Day','2026-07',90,'m'],['VisionQuest','2026-10',86,'t'],['Avengers: Doomsday','2026-12-18',null,'m']]},
 {id:'starwars',name:'Star Wars',hue:36,note:'Story order runs by in-universe year (BBY/ABY). Rogue One ends minutes before A New Hope begins.',items:[
-['The Acolyte','2024-06',78,'t','The Acolyte (TV series)'],['Episode I – The Phantom Menace','1999-05',52,'m','Star Wars: Episode I – The Phantom Menace'],['Episode II – Attack of the Clones','2002-05',65,'m','Star Wars: Episode II – Attack of the Clones'],['The Clone Wars','2008-10',93,'t','Star Wars: The Clone Wars (2008 TV series)'],['Episode III – Revenge of the Sith','2005-05',79,'m','Star Wars: Episode III – Revenge of the Sith'],['The Bad Batch','2021-05',87,'t','Star Wars: The Bad Batch'],['Solo: A Star Wars Story','2018-05',69,'m'],['Obi-Wan Kenobi','2022-05',82,'t','Obi-Wan Kenobi (miniseries)'],['Andor','2022-09',96,'t','Andor (TV series)'],['Star Wars Rebels','2014-10',98,'t'],['Rogue One: A Star Wars Story','2016-12',84,'m','Rogue One'],['Episode IV – A New Hope','1977-05',93,'m','Star Wars (film)'],['Episode V – The Empire Strikes Back','1980-05',95,'m','The Empire Strikes Back'],['Episode VI – Return of the Jedi','1983-05',83,'m','Return of the Jedi'],['The Mandalorian','2019-11',90,'t'],['The Book of Boba Fett','2021-12',66,'t'],['Ahsoka','2023-08',86,'t','Ahsoka (TV series)'],['Skeleton Crew','2024-12',94,'t','Star Wars: Skeleton Crew'],['The Mandalorian and Grogu','2026-05',null,'m'],['Episode VII – The Force Awakens','2015-12',93,'m','Star Wars: The Force Awakens'],['Episode VIII – The Last Jedi','2017-12',91,'m','Star Wars: The Last Jedi'],['Episode IX – The Rise of Skywalker','2019-12',51,'m','Star Wars: The Rise of Skywalker']]},
+['The Acolyte','2024-06',78,'t','The Acolyte (TV series)'],['Episode I – The Phantom Menace','1999-05',52,'m','Star Wars: Episode I – The Phantom Menace'],['Episode II – Attack of the Clones','2002-05',65,'m','Star Wars: Episode II – Attack of the Clones'],['The Clone Wars','2008-10',93,'t','Star Wars: The Clone Wars (2008 TV series)'],['Episode III – Revenge of the Sith','2005-05',79,'m','Star Wars: Episode III – Revenge of the Sith'],['Maul – Shadow Lord','2026-04',98,'t','Star Wars: Maul – Shadow Lord'],['The Bad Batch','2021-05',87,'t','Star Wars: The Bad Batch'],['Solo: A Star Wars Story','2018-05',69,'m'],['Obi-Wan Kenobi','2022-05',82,'t','Obi-Wan Kenobi (miniseries)'],['Andor','2022-09',96,'t','Andor (TV series)'],['Star Wars Rebels','2014-10',98,'t'],['Rogue One: A Star Wars Story','2016-12',84,'m','Rogue One'],['Episode IV – A New Hope','1977-05',93,'m','Star Wars (film)'],['Episode V – The Empire Strikes Back','1980-05',95,'m','The Empire Strikes Back'],['Episode VI – Return of the Jedi','1983-05',83,'m','Return of the Jedi'],['The Mandalorian','2019-11',90,'t'],['The Book of Boba Fett','2021-12',66,'t'],['Ahsoka','2023-08',86,'t','Ahsoka (TV series)'],['Skeleton Crew','2024-12',94,'t','Star Wars: Skeleton Crew'],['The Mandalorian and Grogu','2026-05',60,'m'],['Episode VII – The Force Awakens','2015-12',93,'m','Star Wars: The Force Awakens'],['Episode VIII – The Last Jedi','2017-12',91,'m','Star Wars: The Last Jedi'],['Episode IX – The Rise of Skywalker','2019-12',51,'m','Star Wars: The Rise of Skywalker']]},
 {id:'dc',name:'DC: Extended Universe → DCU',hue:220,note:'The DCEU runs through Aquaman and the Lost Kingdom; Creature Commandos reboots everything as the DCU.',items:[
-['Wonder Woman','2017-06',93,'m','Wonder Woman (2017 film)'],['Wonder Woman 1984','2020-12',58,'m'],['Man of Steel','2013-06',56,'m'],['Batman v Superman: Dawn of Justice','2016-03',29,'m'],['Suicide Squad','2016-08',26,'m','Suicide Squad (2016 film)'],["Zack Snyder's Justice League",'2021-03',71,'m'],['Aquaman','2018-12',65,'m','Aquaman (film)'],['Shazam!','2019-04',90,'m','Shazam! (film)'],['Birds of Prey','2020-02',79,'m','Birds of Prey (2020 film)'],['The Suicide Squad','2021-08',90,'m'],['Peacemaker','2022-01',94,'t','Peacemaker (TV series)'],['Black Adam','2022-10',38,'m','Black Adam (film)'],['Shazam! Fury of the Gods','2023-03',49,'m'],['The Flash','2023-06',63,'m','The Flash (film)'],['Blue Beetle','2023-08',78,'m','Blue Beetle (film)'],['Aquaman and the Lost Kingdom','2023-12',33,'m'],['Creature Commandos','2024-12',94,'t','Creature Commandos (TV series)'],['Superman','2025-07',83,'m','Superman (2025 film)'],['Supergirl','2026-06',null,'m','Supergirl (2026 film)']]},
+['Wonder Woman','2017-06',93,'m','Wonder Woman (2017 film)'],['Wonder Woman 1984','2020-12',58,'m'],['Man of Steel','2013-06',56,'m'],['Batman v Superman: Dawn of Justice','2016-03',29,'m'],['Suicide Squad','2016-08',26,'m','Suicide Squad (2016 film)'],["Zack Snyder's Justice League",'2021-03',71,'m'],['Aquaman','2018-12',65,'m','Aquaman (film)'],['Shazam!','2019-04',90,'m','Shazam! (film)'],['Birds of Prey','2020-02',79,'m','Birds of Prey (2020 film)'],['The Suicide Squad','2021-08',90,'m'],['Peacemaker','2022-01',94,'t','Peacemaker (TV series)'],['Black Adam','2022-10',38,'m','Black Adam (film)'],['Shazam! Fury of the Gods','2023-03',49,'m'],['The Flash','2023-06',63,'m','The Flash (film)'],['Blue Beetle','2023-08',78,'m','Blue Beetle (film)'],['Aquaman and the Lost Kingdom','2023-12',33,'m'],['Creature Commandos','2024-12',94,'t','Creature Commandos (TV series)'],['Superman','2025-07',83,'m','Superman (2025 film)'],['Supergirl','2026-06',52,'m','Supergirl (2026 film)'],['Lanterns','2026-08',92,'t','Lanterns (TV series)'],['Clayface','2026-10',77,'m','Clayface (film)']]},
 {id:'wizarding',name:'Wizarding World',hue:270,note:'Fantastic Beasts is set in the 1920s–30s, decades before Harry gets his letter.',items:[
 ['Fantastic Beasts and Where to Find Them','2016-11',74,'m','Fantastic Beasts and Where to Find Them (film)'],['Fantastic Beasts: The Crimes of Grindelwald','2018-11',36,'m'],['Fantastic Beasts: The Secrets of Dumbledore','2022-04',46,'m'],["Harry Potter and the Sorcerer's Stone",'2001-11',81,'m',"Harry Potter and the Philosopher's Stone (film)"],['Harry Potter and the Chamber of Secrets','2002-11',82,'m','Harry Potter and the Chamber of Secrets (film)'],['Harry Potter and the Prisoner of Azkaban','2004-06',90,'m','Harry Potter and the Prisoner of Azkaban (film)'],['Harry Potter and the Goblet of Fire','2005-11',88,'m','Harry Potter and the Goblet of Fire (film)'],['Harry Potter and the Order of the Phoenix','2007-07',77,'m','Harry Potter and the Order of the Phoenix (film)'],['Harry Potter and the Half-Blood Prince','2009-07',83,'m','Harry Potter and the Half-Blood Prince (film)'],['Harry Potter and the Deathly Hallows – Part 1','2010-11',77,'m'],['Harry Potter and the Deathly Hallows – Part 2','2011-07',96,'m']]},
 {id:'middleearth',name:'Middle-earth',hue:120,note:'The Rings of Power is the Second Age; The Hobbit is 60 years before Fellowship.',items:[
@@ -301,7 +351,7 @@ const F=[
 {id:'alien',name:'Alien',hue:160,note:'Prometheus (2093) → Covenant (2104) → Alien: Earth (2120) → Alien (2122). Romulus slots between Alien and Aliens.',items:[
 ['Prometheus','2012-06',73,'m','Prometheus (2012 film)'],['Alien: Covenant','2017-05',65,'m'],['Alien: Earth','2025-08',93,'t'],['Alien','1979-05',93,'m','Alien (film)'],['Alien: Romulus','2024-08',80,'m'],['Aliens','1986-07',94,'m','Aliens (film)'],['Alien 3','1992-05',44,'m'],['Alien Resurrection','1997-11',55,'m']]},
 {id:'predator',name:'Predator',hue:95,note:'Prey is set in 1719 on the Northern Great Plains, so it starts the hunt.',items:[
-['Prey','2022-08',94,'m','Prey (2022 film)'],['Predator','1987-06',80,'m','Predator (film)'],['Predator 2','1990-11',31,'m'],['Predators','2010-07',65,'m','Predators (film)'],['The Predator','2018-09',33,'m','The Predator (film)'],['Predator: Killer of Killers','2025-06',96,'m'],['Predator: Badlands','2025-11',87,'m']]},
+['Prey','2022-08',94,'m','Prey (2022 film)'],['Predator','1987-06',80,'m','Predator (film)'],['Predator 2','1990-11',31,'m'],['Predators','2010-07',65,'m','Predators (film)'],['The Predator','2018-09',33,'m','The Predator (film)'],['Predator: Killer of Killers','2025-06',96,'m'],['Predator: Badlands','2025-11',86,'m']]},
 {id:'terminator',name:'Terminator',hue:210,note:'Dark Fate is a direct sequel to T2 and ignores 3, Salvation and Genisys. Watch those as alternate timelines.',items:[
 ['The Terminator','1984-10',100,'m'],['Terminator 2: Judgment Day','1991-07',91,'m'],['Terminator 3: Rise of the Machines','2003-07',69,'m'],['Terminator Salvation','2009-05',33,'m'],['Terminator Genisys','2015-07',26,'m'],['Terminator: Dark Fate','2019-11',70,'m']]},
 {id:'jurassic',name:'Jurassic Park',hue:140,note:'Story order and release order match. Hold on to your butts.',items:[
@@ -311,17 +361,17 @@ const F=[
 {id:'bond',name:'James Bond (Craig era)',hue:240,note:'The five Daniel Craig films are the only Bond movies that form one continuous story.',items:[
 ['Casino Royale','2006-11',94,'m','Casino Royale (2006 film)'],['Quantum of Solace','2008-11',63,'m'],['Skyfall','2012-11',92,'m'],['Spectre','2015-11',63,'m','Spectre (2015 film)'],['No Time to Die','2021-10',83,'m']]},
 {id:'conjuring',name:'The Conjuring Universe',hue:330,note:'Story order runs 1952 (The Nun) to 1986 (Last Rites). Release order is a completely different ride.',items:[
-['The Nun','2018-09',24,'m','The Nun (2018 film)'],['Annabelle: Creation','2017-08',70,'m'],['The Nun II','2023-09',52,'m'],['Annabelle','2014-10',29,'m','Annabelle (film)'],['The Conjuring','2013-07',86,'m'],['Annabelle Comes Home','2019-06',64,'m'],['The Curse of La Llorona','2019-04',28,'m'],['The Conjuring 2','2016-06',80,'m'],['The Conjuring: The Devil Made Me Do It','2021-06',56,'m'],['The Conjuring: Last Rites','2025-09',56,'m']]},
+['The Nun','2018-09',24,'m','The Nun (2018 film)'],['Annabelle: Creation','2017-08',70,'m'],['The Nun II','2023-09',52,'m'],['Annabelle','2014-10',29,'m','Annabelle (film)'],['The Conjuring','2013-07',86,'m'],['Annabelle Comes Home','2019-06',64,'m'],['The Curse of La Llorona','2019-04',28,'m'],['The Conjuring 2','2016-06',80,'m'],['The Conjuring: The Devil Made Me Do It','2021-06',56,'m'],['The Conjuring: Last Rites','2025-09',57,'m']]},
 {id:'xmen',name:'X-Men',hue:50,note:'Days of Future Past rewrites the timeline. This order follows the films as they were meant to connect.',items:[
 ['X-Men: First Class','2011-06',86,'m'],['X-Men Origins: Wolverine','2009-05',37,'m'],['X-Men','2000-07',82,'m','X-Men (film)'],['X2','2003-05',85,'m','X2 (film)'],['X-Men: The Last Stand','2006-05',57,'m'],['The Wolverine','2013-07',71,'m'],['X-Men: Days of Future Past','2014-05',90,'m'],['X-Men: Apocalypse','2016-05',47,'m'],['Dark Phoenix','2019-06',22,'m','Dark Phoenix (film)'],['Deadpool','2016-02',85,'m','Deadpool (film)'],['Deadpool 2','2018-05',84,'m'],['The New Mutants','2020-08',36,'m'],['Logan','2017-03',94,'m','Logan (film)']]},
 {id:'darkknight',name:'The Dark Knight Trilogy',hue:230,note:'Three films, one order. Eight years pass between The Dark Knight and Rises.',items:[
 ['Batman Begins','2005-06',85,'m'],['The Dark Knight','2008-07',94,'m'],['The Dark Knight Rises','2012-07',87,'m']]},
 {id:'thebatman',name:'The Batman (Reeves)',hue:250,note:'The Penguin picks up one week after The Batman ends.',items:[
-['The Batman','2022-03',85,'m','The Batman (film)'],['The Penguin','2024-09',95,'t','The Penguin (TV series)'],['The Batman Part II','2027-10',null,'m']]},
+['The Batman','2022-03',85,'m','The Batman (film)'],['The Penguin','2024-09',95,'t','The Penguin (TV series)'],['The Batman Part II','2028-02-18',null,'m']]},
 {id:'apes',name:'Planet of the Apes (reboot)',hue:25,note:'Kingdom jumps roughly 300 years past Caesar.',items:[
 ['Rise of the Planet of the Apes','2011-08',82,'m'],['Dawn of the Planet of the Apes','2014-07',91,'m'],['War for the Planet of the Apes','2017-07',94,'m'],['Kingdom of the Planet of the Apes','2024-05',80,'m']]},
 {id:'toystory',name:'Toy Story',hue:190,note:'Lightyear is the movie Andy saw that made him want the toy, so it technically comes first in his world. We keep it after.',items:[
-['Toy Story','1995-11',100,'m'],['Toy Story 2','1999-11',100,'m'],['Toy Story 3','2010-06',98,'m'],['Toy Story 4','2019-06',97,'m'],['Lightyear','2022-06',74,'m','Lightyear (film)'],['Toy Story 5','2026-06',null,'m']]},
+['Toy Story','1995-11',100,'m'],['Toy Story 2','1999-11',100,'m'],['Toy Story 3','2010-06',98,'m'],['Toy Story 4','2019-06',97,'m'],['Lightyear','2022-06',74,'m','Lightyear (film)'],['Toy Story 5','2026-06',94,'m']]},
 {id:'rocky',name:'Rocky & Creed',hue:40,note:'Nine films, one timeline, forty-seven years of Philadelphia.',items:[
 ['Rocky','1976-11',92,'m'],['Rocky II','1979-06',72,'m'],['Rocky III','1982-05',66,'m'],['Rocky IV','1985-11',40,'m'],['Rocky V','1990-11',31,'m'],['Rocky Balboa','2006-12',77,'m'],['Creed','2015-11',95,'m','Creed (film)'],['Creed II','2018-11',83,'m'],['Creed III','2023-03',88,'m']]},
 {id:'indy',name:'Indiana Jones',hue:30,note:'Temple of Doom (1935) is a prequel to Raiders (1936).',items:[
@@ -339,29 +389,29 @@ const F=[
 {id:'halloween',name:'Halloween (2018 timeline)',hue:20,note:'The 2018 film erases every sequel after the 1978 original.',items:[
 ['Halloween','1978-10',96,'m','Halloween (1978 film)'],['Halloween (2018)','2018-10',79,'m','Halloween (2018 film)'],['Halloween Kills','2021-10',39,'m'],['Halloween Ends','2022-10',40,'m']]},
 {id:'scream',name:'Scream',hue:300,note:'Every Scream is a sequel. The 2022 film is a "requel" set 25 years after the first.',items:[
-['Scream','1996-12',81,'m','Scream (1996 film)'],['Scream 2','1997-12',82,'m'],['Scream 3','2000-02',41,'m'],['Scream 4','2011-04',60,'m'],['Scream (2022)','2022-01',76,'m','Scream (2022 film)'],['Scream VI','2023-03',76,'m'],['Scream 7','2026-02',null,'m']]},
+['Scream','1996-12',81,'m','Scream (1996 film)'],['Scream 2','1997-12',82,'m'],['Scream 3','2000-02',41,'m'],['Scream 4','2011-04',60,'m'],['Scream (2022)','2022-01',76,'m','Scream (2022 film)'],['Scream VI','2023-03',76,'m'],['Scream 7','2026-02',29,'m']]},
 {id:'shrek',name:'Shrek',hue:100,note:'Puss in Boots (2011) is set before Puss ever meets Shrek.',items:[
-['Puss in Boots','2011-10',86,'m','Puss in Boots (film)'],['Shrek','2001-05',88,'m'],['Shrek 2','2004-05',89,'m'],['Shrek the Third','2007-05',41,'m'],['Shrek Forever After','2010-05',58,'m'],['Puss in Boots: The Last Wish','2022-12',95,'m'],['Shrek 5','2027-06',null,'m']]},
+['Puss in Boots','2011-10',86,'m','Puss in Boots (film)'],['Shrek','2001-05',88,'m'],['Shrek 2','2004-05',89,'m'],['Shrek the Third','2007-05',41,'m'],['Shrek Forever After','2010-05',58,'m'],['Puss in Boots: The Last Wish','2022-12',95,'m'],['Shrek 5','2027-06-30',null,'m']]},
 {id:'despicable',name:'Despicable Me',hue:55,note:'Both Minions movies are prequels to the first Despicable Me.',items:[
-['Minions','2015-07',55,'m','Minions (film)'],['Minions: The Rise of Gru','2022-07',70,'m'],['Despicable Me','2010-07',81,'m'],['Despicable Me 2','2013-07',75,'m'],['Despicable Me 3','2017-06',59,'m'],['Despicable Me 4','2024-07',55,'m']]},
+['Minions','2015-07',55,'m','Minions (film)'],['Minions: The Rise of Gru','2022-07',70,'m'],['Despicable Me','2010-07',81,'m'],['Despicable Me 2','2013-07',75,'m'],['Despicable Me 3','2017-06',59,'m'],['Despicable Me 4','2024-07',55,'m'],['Minions & Monsters','2026-07',89,'m']]},
 {id:'httyd',name:'How to Train Your Dragon',hue:170,note:'The 2025 film is a live-action remake of the first, not a sequel.',items:[
 ['How to Train Your Dragon','2010-03',99,'m','How to Train Your Dragon (film)'],['How to Train Your Dragon 2','2014-06',92,'m'],['How to Train Your Dragon: The Hidden World','2019-02',90,'m'],['How to Train Your Dragon (2025)','2025-06',77,'m','How to Train Your Dragon (2025 film)']]},
 {id:'hungergames',name:'The Hunger Games',hue:355,note:'Songbirds & Snakes is 64 years before Katniss; Sunrise on the Reaping is 24 years before.',items:[
-['The Hunger Games: The Ballad of Songbirds & Snakes','2023-11',64,'m'],['The Hunger Games: Sunrise on the Reaping','2026-11',null,'m'],['The Hunger Games','2012-03',84,'m','The Hunger Games (film)'],['The Hunger Games: Catching Fire','2013-11',90,'m'],['The Hunger Games: Mockingjay – Part 1','2014-11',70,'m'],['The Hunger Games: Mockingjay – Part 2','2015-11',70,'m']]},
+['The Hunger Games: The Ballad of Songbirds & Snakes','2023-11',64,'m'],['The Hunger Games: Sunrise on the Reaping','2026-11',67,'m','The Hunger Games: Sunrise on the Reaping (film)'],['The Hunger Games','2012-03',84,'m','The Hunger Games (film)'],['The Hunger Games: Catching Fire','2013-11',90,'m'],['The Hunger Games: Mockingjay – Part 1','2014-11',70,'m'],['The Hunger Games: Mockingjay – Part 2','2015-11',70,'m']]},
 {id:'avatar',name:'Avatar',hue:205,note:'Straight through. Each sequel picks up roughly a year after the last.',items:[
-['Avatar','2009-12',81,'m','Avatar (2009 film)'],['Avatar: The Way of Water','2022-12',76,'m'],['Avatar: Fire and Ash','2025-12',null,'m']]},
+['Avatar','2009-12',81,'m','Avatar (2009 film)'],['Avatar: The Way of Water','2022-12',76,'m'],['Avatar: Fire and Ash','2025-12',65,'m']]},
 {id:'monsterverse',name:'MonsterVerse',hue:150,note:'Kong: Skull Island is set in 1973, four decades before Godzilla (2014).',items:[
 ['Kong: Skull Island','2017-03',75,'m'],['Godzilla','2014-05',76,'m','Godzilla (2014 film)'],['Godzilla: King of the Monsters','2019-05',42,'m'],['Godzilla vs. Kong','2021-03',75,'m'],['Monarch: Legacy of Monsters','2023-11',85,'t'],['Godzilla x Kong: The New Empire','2024-03',54,'m']]},
 {id:'dune',name:'Dune',hue:45,note:'Prophecy is set 10,000 years before Paul Atreides.',items:[
-['Dune: Prophecy','2024-11',73,'t'],['Dune','2021-10',83,'m','Dune (2021 film)'],['Dune: Part Two','2024-03',92,'m'],['Dune: Part Three','2026-12',null,'m']]},
+['Dune: Prophecy','2024-11',73,'t'],['Dune','2021-10',83,'m','Dune (2021 film)'],['Dune: Part Two','2024-03',92,'m'],['Dune: Part Three','2026-12-18',null,'m']]},
 {id:'spidey',name:'Spider-Man (non-MCU)',hue:5,note:'Three separate universes: Raimi, Amazing, and the Spider-Verse. The MCU Spider-Man films live in the MCU list.',items:[
-['Spider-Man','2002-05',90,'m','Spider-Man (2002 film)'],['Spider-Man 2','2004-06',93,'m'],['Spider-Man 3','2007-05',63,'m'],['The Amazing Spider-Man','2012-07',72,'m','The Amazing Spider-Man (film)'],['The Amazing Spider-Man 2','2014-05',51,'m'],['Spider-Man: Into the Spider-Verse','2018-12',97,'m'],['Spider-Man: Across the Spider-Verse','2023-06',95,'m'],['Spider-Man: Beyond the Spider-Verse','2027-06',null,'m']]},
+['Spider-Man','2002-05',90,'m','Spider-Man (2002 film)'],['Spider-Man 2','2004-06',93,'m'],['Spider-Man 3','2007-05',63,'m'],['The Amazing Spider-Man','2012-07',72,'m','The Amazing Spider-Man (film)'],['The Amazing Spider-Man 2','2014-05',51,'m'],['Spider-Man: Into the Spider-Verse','2018-12',97,'m'],['Spider-Man: Across the Spider-Verse','2023-06',95,'m'],['Spider-Man: Beyond the Spider-Verse','2027-06-18',null,'m']]},
 {id:'breakingbad',name:'Breaking Bad Universe',hue:60,note:'Better Call Saul is mostly a prequel, but its black-and-white epilogue lands after El Camino.',items:[
 ['Better Call Saul','2015-02',98,'t'],['Breaking Bad','2008-01',96,'t'],['El Camino: A Breaking Bad Movie','2019-10',91,'m']]},
 {id:'got',name:'Game of Thrones',hue:215,note:'House of the Dragon is ~170 years before Thrones; A Knight of the Seven Kingdoms is ~90 years before.',items:[
-['House of the Dragon','2022-08',85,'t'],['A Knight of the Seven Kingdoms','2026-01',null,'t','A Knight of the Seven Kingdoms (TV series)'],['Game of Thrones','2011-04',89,'t']]},
+['House of the Dragon','2022-08',85,'t'],['A Knight of the Seven Kingdoms','2026-01',94,'t','A Knight of the Seven Kingdoms (TV series)'],['Game of Thrones','2011-04',89,'t']]},
 {id:'yellowstone',name:'Yellowstone',hue:28,note:'1883 and 1923 are the Dutton family origin stories.',items:[
-['1883','2021-12',92,'t','1883 (TV series)'],['1923','2022-12',83,'t','1923 (TV series)'],['Yellowstone','2018-06',86,'t','Yellowstone (American TV series)']]},
+['1883','2021-12',92,'t','1883 (TV series)'],['1923','2022-12',83,'t','1923 (TV series)'],['Yellowstone','2018-06',86,'t','Yellowstone (American TV series)'],['The Madison','2026-03',63,'t','The Madison (TV series)'],['Marshals','2026-03',48,'t','Marshals (TV series)'],['Dutton Ranch','2026-05',90,'t']]},
 {id:'walkingdead',name:'The Walking Dead',hue:110,note:'Fear starts before the outbreak; the three newest spinoffs all follow the main show\'s finale.',items:[
 ['The Walking Dead','2010-10',80,'t'],['Fear the Walking Dead','2015-08',75,'t'],['The Walking Dead: World Beyond','2020-10',61,'t'],['The Walking Dead: Dead City','2023-06',84,'t'],['The Walking Dead: Daryl Dixon','2023-09',90,'t'],['The Walking Dead: The Ones Who Live','2024-02',82,'t']]},
 {id:'twilight',name:'The Twilight Saga',hue:260,note:'Straight through. Critics never bit; fans did.',items:[
@@ -373,9 +423,9 @@ const F=[
 {id:'ghostbusters',name:'Ghostbusters',hue:85,note:'Afterlife is a direct sequel to the 1984 and 1989 films; the 2016 reboot stands alone.',items:[
 ['Ghostbusters','1984-06',95,'m'],['Ghostbusters II','1989-06',54,'m'],['Ghostbusters: Afterlife','2021-11',63,'m'],['Ghostbusters: Frozen Empire','2024-03',43,'m']]},
 {id:'sonic',name:'Sonic the Hedgehog',hue:235,note:'Knuckles slots between the second and third movies.',items:[
-['Sonic the Hedgehog','2020-02',63,'m','Sonic the Hedgehog (film)'],['Sonic the Hedgehog 2','2022-04',69,'m','Sonic the Hedgehog 2 (film)'],['Knuckles','2024-04',55,'t','Knuckles (TV series)'],['Sonic the Hedgehog 3','2024-12',86,'m','Sonic the Hedgehog 3 (film)'],['Sonic the Hedgehog 4','2027-03',null,'m']]},
+['Sonic the Hedgehog','2020-02',63,'m','Sonic the Hedgehog (film)'],['Sonic the Hedgehog 2','2022-04',69,'m','Sonic the Hedgehog 2 (film)'],['Knuckles','2024-04',55,'t','Knuckles (TV series)'],['Sonic the Hedgehog 3','2024-12',86,'m','Sonic the Hedgehog 3 (film)'],['Sonic the Hedgehog 4','2027-12-22',null,'m']]},
 {id:'knivesout',name:'Knives Out',hue:70,note:'Each mystery stands alone; only Benoit Blanc carries over.',items:[
-['Knives Out','2019-11',97,'m'],['Glass Onion: A Knives Out Mystery','2022-12',92,'m','Glass Onion (film)'],['Wake Up Dead Man: A Knives Out Mystery','2025-11',null,'m','Wake Up Dead Man']]},
+['Knives Out','2019-11',97,'m'],['Glass Onion: A Knives Out Mystery','2022-12',92,'m','Glass Onion (film)'],['Wake Up Dead Man: A Knives Out Mystery','2025-11',94,'m','Wake Up Dead Man']]},
 {id:'bourne',name:'Jason Bourne',hue:200,note:'Legacy runs parallel to Ultimatum. Jason Bourne (2016) is nine years later.',items:[
 ['The Bourne Identity','2002-06',84,'m','The Bourne Identity (2002 film)'],['The Bourne Supremacy','2004-07',81,'m','The Bourne Supremacy (film)'],['The Bourne Ultimatum','2007-08',92,'m','The Bourne Ultimatum (film)'],['The Bourne Legacy','2012-08',56,'m','The Bourne Legacy (film)'],['Jason Bourne','2016-07',54,'m','Jason Bourne (film)']]},
 {id:'kungfupanda',name:'Kung Fu Panda',hue:48,note:'Straight through. Skadoosh.',items:[
@@ -399,36 +449,43 @@ const F=[
 {id:'oceans',name:"Ocean's",hue:65,note:"Ocean's 8 is Danny's sister, set after Thirteen.",items:[
 ["Ocean's Eleven",'2001-12',83,'m',"Ocean's Eleven"],["Ocean's Twelve",'2004-12',55,'m'],["Ocean's Thirteen",'2007-06',70,'m'],["Ocean's 8",'2018-06',69,'m']]},
 {id:'jumanji',name:'Jumanji',hue:125,note:'The Rock-era films are sequels to the 1995 original; Alan Parrish gets a nod.',items:[
-['Jumanji','1995-12',55,'m','Jumanji (film)'],['Jumanji: Welcome to the Jungle','2017-12',76,'m'],['Jumanji: The Next Level','2019-12',71,'m']]},
+['Jumanji','1995-12',55,'m','Jumanji (film)'],['Jumanji: Welcome to the Jungle','2017-12',76,'m'],['Jumanji: The Next Level','2019-12',71,'m'],['Jumanji: Open World','2026-12-25',null,'m']]},
 {id:'quietplace',name:'A Quiet Place',hue:175,note:'Day One is the invasion itself, so it starts the story.',items:[
 ['A Quiet Place: Day One','2024-06',87,'m'],['A Quiet Place','2018-04',96,'m','A Quiet Place (film)'],['A Quiet Place Part II','2020-09',91,'m']]},
 {id:'28days',name:'28 Days Later',hue:90,note:'Weeks is six months after Days; Years is nearly three decades on.',items:[
-['28 Days Later','2002-11',87,'m'],['28 Weeks Later','2007-05',72,'m'],['28 Years Later','2025-06',89,'m'],['28 Years Later: The Bone Temple','2026-01',null,'m']]},
+['28 Days Later','2002-11',87,'m'],['28 Weeks Later','2007-05',72,'m'],['28 Years Later','2025-06',89,'m'],['28 Years Later: The Bone Temple','2026-01',91,'m']]},
 {id:'finaldest',name:'Final Destination',hue:12,note:'Final Destination 5 is secretly a prequel to the first film. Bloodlines reaches back to 1968.',items:[
 ['Final Destination 5','2011-08',62,'m'],['Final Destination','2000-03',36,'m','Final Destination (film)'],['Final Destination 2','2003-01',51,'m'],['Final Destination 3','2006-02',44,'m'],['The Final Destination','2009-08',27,'m'],['Final Destination Bloodlines','2025-05',92,'m']]},
 {id:'lionking',name:'The Lion King',hue:42,note:'Mufasa is the prequel to the 2019 remake. The 1994 original stands on its own.',items:[
 ['The Lion King','1994-06',93,'m','The Lion King'],['Mufasa: The Lion King','2024-12',57,'m'],['The Lion King (2019)','2019-07',52,'m','The Lion King (2019 film)']]},
 {id:'frozen',name:'Frozen',hue:200,note:'Frozen III is on the calendar for 2027.',items:[
-['Frozen','2013-11',90,'m','Frozen (2013 film)'],['Frozen II','2019-11',77,'m'],['Frozen III','2027-11',null,'m']]},
+['Frozen','2013-11',90,'m','Frozen (2013 film)'],['Frozen II','2019-11',77,'m'],['Frozen III','2027-11-24',null,'m']]},
 {id:'insideout',name:'Inside Out',hue:300,note:'Riley is 11 in the first film and 13 in the second.',items:[
 ['Inside Out','2015-06',98,'m','Inside Out (2015 film)'],['Inside Out 2','2024-06',91,'m']]},
 {id:'moana',name:'Moana',hue:185,note:'The 2026 film is a live-action remake of the first.',items:[
-['Moana','2016-11',95,'m','Moana (2016 film)'],['Moana 2','2024-11',61,'m'],['Moana (2026)','2026-07',null,'m','Moana (2026 film)']]},
+['Moana','2016-11',95,'m','Moana (2016 film)'],['Moana 2','2024-11',61,'m'],['Moana (2026)','2026-07',34,'m','Moana (2026 film)']]},
 {id:'zootopia',name:'Zootopia',hue:135,note:'Straight through.',items:[
-['Zootopia','2016-03',98,'m'],['Zootopia 2','2025-11',null,'m']]},
+['Zootopia','2016-03',98,'m'],['Zootopia 2','2025-11',92,'m']]},
 {id:'wicked',name:'Wicked',hue:290,note:'One story cut in two at the intermission.',items:[
-['Wicked','2024-11',88,'m','Wicked (2024 film)'],['Wicked: For Good','2025-11',null,'m']]}
+['Wicked','2024-11',88,'m','Wicked (2024 film)'],['Wicked: For Good','2025-11',66,'m']]}
 ];
 
 
+
 /* ---------- state ---------- */
-const now=new Date(),TODAY=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+/* CONFIG: paste a free TMDB v3 API key to get studio posters and live "where to stream" data.
+   Without one, posters come from Wikipedia and streaming links go to JustWatch search. */
+const CONFIG={tmdbKey:'',site:'https://notjut.github.io/Catchup/',siteShort:'notjut.github.io/Catchup'};
+const now=new Date(),TODAY=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+const daysUntil=d=>Math.round((Date.parse(d.length===7?d+'-01':d)-Date.parse(TODAY))/864e5);
+const daysBetween=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let watched=store.get('catchup.watched',{});
 let orderMode=store.get('catchup.order','story');
 let filters=store.get('catchup.filters',{kind:'all',unwatched:false,fresh:false});
 let librarySort=store.get('catchup.sort','continue');
+let marathons=store.get('catchup.marathons',[]);
 let view={name:'library',fid:null};
 const byId=Object.fromEntries(F.map(f=>[f.id,f]));
 const TOTAL=F.reduce((n,f)=>n+f.items.length,0);
@@ -440,16 +497,59 @@ function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}try{hap
 /* ---------- derived ---------- */
 const isDone=(f,i)=>!!(watched[f.id]&&watched[f.id][i]);
 const doneCount=f=>f.items.reduce((n,_,i)=>n+(isDone(f,i)?1:0),0);
-const released=it=>it[1]<=TODAY;
+const released=it=>it[1].length===7?it[1]<=TODAY.slice(0,7):it[1]<=TODAY;
 function order(f,mode=orderMode){const idx=f.items.map((_,i)=>i);return mode==='release'?idx.sort((a,b)=>f.items[a][1].localeCompare(f.items[b][1])||a-b):idx}
 function nextUp(f){for(const i of order(f)){if(!isDone(f,i)&&released(f.items[i]))return i}return -1}
 function avgRT(f){const s=f.items.filter(x=>x[2]!=null);return s.length?Math.round(s.reduce((n,x)=>n+x[2],0)/s.length):null}
-const fmtDate=d=>MON[+d.slice(5,7)-1]+' '+d.slice(0,4);
+const fmtDate=d=>MON[+d.slice(5,7)-1]+(d.length>7?' '+(+d.slice(8,10))+',':'')+' '+d.slice(0,4);
 function rtBadge(it){const rt=it[2];
   if(rt==null)return `<span class="rt tbd">${released(it)?'No score yet':fmtDate(it[1])}</span>`;
   const fresh=rt>=60;return `<span class="rt ${fresh?'fresh':'rotten'}" title="Tomatometer ${rt}%"><svg aria-hidden="true"><use href="#i-${fresh?'fresh':'rotten'}"/></svg><span class="num">${rt}%</span></span>`}
 function posterHTML(f,i,cls=''){const it=f.items[i];const u=posterCache[key(it)];
   return u?`<img src="${esc(u)}" alt="" loading="lazy">`:`<div class="fallback" style="--h:${f.hue}"><span class="ft">${esc(it[0])}</span><span class="fy">${it[1].slice(0,4)}${it[3]==='t'?' · SERIES':''}</span></div>`}
+
+/* ---------- coming up ---------- */
+function comingUp(){const out=[];F.forEach(f=>{const idx=order(f,'story');f.items.forEach((it,i)=>{if(released(it))return;
+  const pos=idx.indexOf(i);const togo=idx.slice(0,pos).filter(j=>released(f.items[j])&&!isDone(f,j)).length;
+  out.push({f,i,days:daysUntil(it[1]),togo,exact:it[1].length>7})})});
+  return out.sort((a,b)=>a.f.items[a.i][1].localeCompare(b.f.items[b.i][1]))}
+
+/* ---------- marathons ---------- */
+const activeMarathon=fid=>marathons.find(m=>m.fid===fid);
+function mTargets(m){const f=byId[m.fid],idx=order(f,'story');const upto=m.until!=null?idx.indexOf(m.until):-1;
+  return idx.filter((i,n)=>released(f.items[i])&&(upto<0||n<upto))}
+function mInfo(m){const f=byId[m.fid],targets=mTargets(m),left=targets.filter(i=>!isDone(f,i)).length,total=targets.length;
+  const daysLeft=daysUntil(m.target),totalDays=Math.max(1,daysBetween(m.created,m.target)),elapsed=Math.min(totalDays,Math.max(0,totalDays-daysLeft));
+  const done=Math.max(0,m.start-left),expected=m.start*elapsed/totalDays;
+  const finished=left===0,late=!finished&&daysLeft<0;
+  const perWeek=left&&daysLeft>0?Math.ceil(left/daysLeft*7*10)/10:left;
+  return{f,left,total,daysLeft,totalDays,elapsed,done,expected,finished,late,onPace:finished||done>=expected-0.5,perWeek,
+    pctYou:m.start?done/m.start*100:100,pctPace:m.start?Math.min(100,expected/m.start*100):100}}
+function mName(m){const f=byId[m.fid];return m.until!=null?`${f.name} before ${f.items[m.until][0]}`:`${f.name} by ${fmtDate(m.target)}`}
+function openMarathonSheet(fid,until){const f=byId[fid];const up=until!=null?f.items[until]:null;
+  const upcoming=up?null:f.items.map((it,i)=>({it,i})).filter(x=>!released(x.it)).sort((a,b)=>a.it[1].localeCompare(b.it[1]))[0];
+  const target=up?up[1]:upcoming?upcoming.it[1]:null;
+  const dflt=target?(target.length===7?target+'-01':target):new Date(Date.now()+30*864e5).toISOString().slice(0,10);
+  const untilIdx=up?until:upcoming?upcoming.i:null;
+  const left=order(f,'story').filter((i,n)=>released(f.items[i])&&!isDone(f,i)&&(untilIdx==null||n<order(f,'story').indexOf(untilIdx))).length;
+  sheetRef=null;sheetRender=()=>openMarathonSheet(fid,until);
+  $('#sheetBody').innerHTML=`<div class="grab"></div><button class="close" id="shClose" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <span class="cap">Marathon</span><h3 class="d">${esc(f.name)}<small>${left} unwatched ${left===1?'title':'titles'}${untilIdx!=null?' before '+esc(f.items[untilIdx][0]):''}</small></h3>
+    <p class="help">Pick a finish date. Catchup works out the pace and shows whether you're ahead or behind as you go.${untilIdx!=null?` <b>${esc(f.items[untilIdx][0])}</b> lands ${fmtDate(f.items[untilIdx][1])}, so that's the default.`:''}</p>
+    <div class="field"><label class="cap" for="mDate">Finish by</label><input type="date" id="mDate" value="${dflt}" min="${TODAY}"></div>
+    <div class="actions"><button class="btn primary" id="mStart">Start marathon</button></div>`;
+  document.body.classList.add('sheet-open');buzz(6);
+  $('#mStart').onclick=()=>{const d=$('#mDate').value;if(!d||d<=TODAY){toast('Pick a date after today');return}
+    marathons=marathons.filter(m=>m.fid!==fid);marathons.push({id:Date.now().toString(36),fid,target:d,created:TODAY,until:untilIdx,start:left});
+    store.set('catchup.marathons',marathons);buzz([10,40,20]);closeSheet();toast('Marathon started');refresh()}}
+function endMarathon(fid){const before=marathons.slice();marathons=marathons.filter(m=>m.fid!==fid);store.set('catchup.marathons',marathons);buzz(10);
+  toast('Marathon ended',()=>{marathons=before;store.set('catchup.marathons',marathons);refresh()});refresh()}
+function marathonRows(){if(!marathons.length)return '';
+  const rows=marathons.map(m=>{const x=mInfo(m);const chip=x.finished?'<span class="chip good">Finished</span>':x.late?'<span class="chip bad">Past due</span>':x.onPace?'<span class="chip good">On pace</span>':'<span class="chip bad">Behind</span>';
+    const sub=x.finished?`${x.total} titles · done with ${Math.max(0,x.daysLeft)} days to spare`:x.late?`${x.left} left · ${-x.daysLeft} days past the date`:`${x.left} left · ${x.daysLeft} days · about ${x.perWeek} a week`;
+    return `<button class="mrow${x.finished?' done':''}" data-open="${m.fid}"><span><span class="name">${esc(mName(m))}</span><span class="sub">${sub}</span></span>${chip}
+      <span class="pace"><i class="you" style="width:${x.pctYou}%"></i>${x.finished?'':`<i class="line" style="left:${x.pctPace}%"></i>`}</span></button>`}).join('');
+  return `<div class="ledger-head"><h3 class="d">Marathons</h3><span class="cap">Red is you, the mark is the pace</span></div><div class="ledger">${rows}</div>`}
 
 /* ---------- library ---------- */
 function pickTonight(){
@@ -484,14 +584,17 @@ function renderLibrary(){
         <div><span class="cap">Tonight</span><h2 class="d">${esc(t.f.items[t.i][0])}</h2>
           <div class="sub2" style="margin:6px 0 10px">${rtBadge(t.f.items[t.i])}<span>${t.f.items[t.i][1].slice(0,4)}</span><span>${t.f.items[t.i][3]==='t'?'Series':'Film'}</span><span>#${order(t.f).indexOf(t.i)+1} of ${t.f.items.length}</span></div>
           <p class="why">${esc(t.why)}</p></div>
-        <div class="actions"><button class="btn primary" data-watch="${t.f.id}:${t.i}"><svg aria-hidden="true"><use href="#i-check"/></svg>Watched it</button><button class="btn" data-open="${t.f.id}">Open ${esc(t.f.name)}</button></div>
+        <div class="actions"><button class="btn primary" data-watch="${t.f.id}:${t.i}"><svg aria-hidden="true"><use href="#i-check"/></svg>Watched it</button><button class="btn" data-open="${t.f.id}"><span>Open ${esc(t.f.name)}</span></button></div>
       </div>
     </section>
+    ${(()=>{const cu=comingUp();if(!cu.length)return '';return `<div class="ledger-head"><h3 class="d">Coming up</h3><span class="cap">${cu.length} on the calendar</span></div>
+      <div class="strip">${cu.slice(0,10).map(c=>{const it=c.f.items[c.i];return `<button class="cc" data-sheet="${c.f.id}:${c.i}"><span class="cc-days num">${c.days}<small>days</small></span><span class="cc-t">${esc(it[0])}</span><span class="cc-f">${esc(c.f.name)} · ${fmtDate(it[1])}</span><span class="cc-go${c.togo?'':' ok'}">${c.togo?c.togo+' to watch first':"You're ready"}</span></button>`}).join('')}</div>`})()}
+    ${marathonRows()}
     <div class="ledger-head"><h3 class="d">All franchises</h3>
       <div class="sorts" role="tablist">${[['continue','Continue'],['az','A–Z'],['rated','Best rated'],['size','Biggest']].map(([k,l])=>`<button data-sort="${k}" class="${librarySort===k?'on':''}">${l}</button>`).join('')}</div></div>
     <div class="ledger">${rows}</div>
     <div class="libfoot"><span>${seen} of ${TOTAL} titles caught up · ${F.length} franchises · story order is the order the events happen, not release order.</span>
-      <span class="tools"><button class="btn ghost sm" id="copyProg">Copy my progress</button><button class="btn ghost sm" id="resetProg">Reset</button></span></div>
+      <span class="tools"><button class="btn ghost sm" id="nfImport">Import Netflix history</button><button class="btn ghost sm" id="copyProg">Copy my progress</button><button class="btn ghost sm" id="resetProg">Reset</button></span></div>
   </div>`;
   loadPosters(t.f,[t.i]);
 }
@@ -513,7 +616,11 @@ function renderFranchise(fid){
     </div>`}).join('');
   $('#view').innerHTML=`<div class="wrap fr">
     <div class="fr-head"><div><span class="cap">${fi+1} of ${F.length} · ${tot} titles · ${d} caught up</span><h2 class="d">${esc(f.name)}</h2><p class="note">${esc(f.note)}</p></div>
-      <div class="ends"><span class="cap">Start</span><b>${esc(first)}</b><span class="cap">End</span><b>${esc(last)}</b></div></div>
+      <div><div class="ends"><span class="cap">Start</span><b>${esc(first)}</b><span class="cap">End</span><b>${esc(last)}</b></div>
+        ${(()=>{const m=activeMarathon(f.id);if(!m){return `<div class="fr-actions"><button class="btn sm" data-share="${f.id}"><svg aria-hidden="true"><use href="#i-share"/></svg>Share progress</button><button class="btn sm" data-marathon="${f.id}">Start a marathon</button></div>`}
+          const x=mInfo(m);return `<div class="mstat"><span class="chip ${x.finished||x.onPace?'good':'bad'}">${x.finished?'Marathon finished':x.late?'Past due':x.onPace?'On pace':'Behind pace'}</span><span class="pace"><i class="you" style="width:${x.pctYou}%"></i>${x.finished?'':`<i class="line" style="left:${x.pctPace}%"></i>`}</span><span style="color:var(--muted)">${x.finished?`${x.total} titles, done`:`${x.left} left · ${Math.max(0,x.daysLeft)} days`}</span></div>
+          <div class="fr-actions"><button class="btn sm ${x.finished?'mustard':''}" data-share="${f.id}"><svg aria-hidden="true"><use href="#i-share"/></svg>${x.finished?'Share the finish':'Share progress'}</button><button class="btn sm ghost" data-endm="${f.id}">End marathon</button></div>`})()}
+      </div></div>
     <div class="fr-tools">
       <div class="seg" role="group" aria-label="Order"><button data-order="story" class="${orderMode==='story'?'on':''}">Story order</button><button data-order="release" class="${orderMode==='release'?'on':''}">Release order</button></div>
       <div class="toggles">
@@ -538,9 +645,9 @@ function renderUpbar(f){
 }
 
 /* ---------- sheet ---------- */
-let sheetRef=null;
+let sheetRef=null,sheetRender=null;
 function openSheet(fid,i){
-  const f=byId[fid],it=f.items[i],idx=order(f),pos=idx.indexOf(i)+1,done=isDone(f,i);sheetRef={fid,i};
+  const f=byId[fid],it=f.items[i],idx=order(f),pos=idx.indexOf(i)+1,done=isDone(f,i);sheetRef={fid,i};sheetRender=()=>openSheet(fid,i);
   const q=encodeURIComponent(it[0]);
   $('#sheetBody').innerHTML=`<div class="grab"></div><button class="close" id="shClose" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="sh"><div class="post">${posterHTML(f,i)}</div><div>
@@ -549,17 +656,22 @@ function openSheet(fid,i){
         <span class="cap">Watch</span><span>#${pos} of ${f.items.length} in ${orderMode} order${pos>1?` · after ${esc(f.items[idx[pos-2]][0])}`:' · this is where you start'}</span>
         <span class="cap">Released</span><span>${fmtDate(it[1])}${released(it)?'':' · not out yet'} · ${it[3]==='t'?'Series':'Film'}</span>
         <span class="cap">Critics</span><span>${rtBadge(it)}${it[2]!=null?` <span style="color:var(--muted)">Tomatometer · ${it[2]>=60?'Fresh':'Rotten'}</span>`:''}</span>
+        ${released(it)?`<span class="cap">Stream</span><span class="provs" id="shStream"><span style="color:var(--muted)">${CONFIG.tmdbKey?'Checking…':`<a href="https://www.justwatch.com/us/search?q=${q}" target="_blank" rel="noopener">See where it's streaming</a>`}</span></span>`:''}
       </div>
       <div class="actions">
         <button class="btn ${done?'':'primary'}" data-watch="${f.id}:${i}"><svg aria-hidden="true"><use href="#i-check"/></svg>${done?'Unmark watched':'Watched it'}</button>
-        ${pos>1?`<button class="btn mustard" data-through="${f.id}:${i}">Caught up through here</button>`:''}
+        ${pos>1&&released(it)?`<button class="btn mustard" data-through="${f.id}:${i}">Caught up through here</button>`:''}
+        ${!released(it)&&!activeMarathon(f.id)?`<button class="btn mustard" data-marathon="${f.id}:${i}">Marathon to finish before this</button>`:''}
       </div>
       <div class="links"><a href="https://www.rottentomatoes.com/search?search=${q}" target="_blank" rel="noopener">Rotten Tomatoes</a><a href="https://www.justwatch.com/us/search?q=${q}" target="_blank" rel="noopener">Where to stream</a><a href="https://en.wikipedia.org/wiki/${encodeURIComponent((it[4]||it[0]).replace(/ /g,'_'))}" target="_blank" rel="noopener">Wikipedia</a></div>
     </div></div>`;
   document.body.classList.add('sheet-open');buzz(6);
   loadPosters(f,[i]);
+  if(released(it)&&CONFIG.tmdbKey)providers(it).then(r=>{const el=$('#shStream');if(!el||!sheetRef||sheetRef.fid!==fid||sheetRef.i!==i)return;
+    if(!r||!r.names.length){el.innerHTML=`<span style="color:var(--muted)">Not on a subscription service in the US right now</span>${r&&r.link?` · <a href="${esc(r.link)}" target="_blank" rel="noopener">rent or buy</a>`:''}`;return}
+    el.innerHTML=r.names.map(n=>`<span class="prov">${esc(n)}</span>`).join('')+(r.link?` <a href="${esc(r.link)}" target="_blank" rel="noopener" style="font-size:.8rem;color:var(--muted)">open</a>`:'')}).catch(()=>{});
 }
-function closeSheet(){document.body.classList.remove('sheet-open');sheetRef=null}
+function closeSheet(){document.body.classList.remove('sheet-open');sheetRef=null;sheetRender=null}
 
 /* ---------- actions ---------- */
 let toastT;
@@ -574,11 +686,15 @@ function toggle(fid,i){const f=byId[fid],before=snapshot(),on=!isDone(f,i);setWa
 function through(fid,i){const f=byId[fid],before=snapshot(),idx=order(f),pos=idx.indexOf(i);let n=0;
   for(let k=0;k<=pos;k++){if(!isDone(f,idx[k])){setWatched(f,idx[k],true);n++}}
   buzz([10,40,10,40,20]);closeSheet();toast(`Marked ${n} ${n===1?'title':'titles'} watched through ${f.items[i][0]}`,()=>{watched=before;store.set('catchup.watched',watched);refresh()});refresh()}
-function refresh(){stats();if(view.name==='library')renderLibrary();else renderFranchise(view.fid);if(sheetRef)openSheet(sheetRef.fid,sheetRef.i)}
+function refresh(){stats();if(view.name==='library')renderLibrary();else renderFranchise(view.fid);if(sheetRender)sheetRender();checkFinishes()}
+function checkFinishes(){marathons.forEach(m=>{const x=mInfo(m);if(x.finished&&!m.finishedAt){m.finishedAt=TODAY;store.set('catchup.marathons',marathons);buzz([20,60,20,60,40]);toast('Marathon finished. Share it?',null);setTimeout(()=>{if(view.fid===m.fid)renderFranchise(m.fid)},0)}})}
 function stats(){$('#statN').textContent=F.reduce((n,f)=>n+doneCount(f),0)}
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-open],[data-sheet],[data-watch],[data-through],[data-order],[data-kind],[data-tog],[data-sort]');if(!t)return;
+  const t=e.target.closest('[data-open],[data-sheet],[data-watch],[data-through],[data-order],[data-kind],[data-tog],[data-sort],[data-share],[data-marathon],[data-endm]');if(!t)return;
+  if(t.dataset.share){buzz(8);shareCard(t.dataset.share);return}
+  if(t.dataset.marathon){const[a,b]=t.dataset.marathon.split(':');openMarathonSheet(a,b==null?null:+b);return}
+  if(t.dataset.endm){endMarathon(t.dataset.endm);return}
   if(t.dataset.open){go(t.dataset.open);return}
   if(t.dataset.sheet){const[a,b]=t.dataset.sheet.split(':');openSheet(a,+b);return}
   if(t.dataset.watch){const[a,b]=t.dataset.watch.split(':');toggle(a,+b);return}
@@ -593,6 +709,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#back'))go('library');
   if(e.target.closest('#copyProg'))copyProgress();
   if(e.target.closest('#resetProg'))resetProgress();
+  if(e.target.closest('#nfImport'))openImportSheet();
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeSheet();$('#results').classList.remove('open');return}
@@ -650,7 +767,22 @@ window.addEventListener('popstate',()=>{const id=(location.hash||'').slice(1);cl
    Wikipedia's page-summary API (CORS-open) gives each title's infobox poster. URLs are cached per device.
    Where a host blocks outside images (the claude.ai artifact sandbox does), the typographic card stays. */
 const posterCache=store.get('catchup.posters',{});
+const tmdbCache=store.get('catchup.tmdb',{});
+const provCache=store.get('catchup.prov',{});
 const key=it=>it[4]||it[0];
+const tmdbQuery=it=>(it[4]||it[0]).replace(/\s*\((\d{4}\s)?(film|TV series|miniseries|American TV series|\d{4}|2013 TV series|2009 film)\)\s*$/,'').replace(/\s*\(\d{4}\)\s*$/,'');
+async function tmdbLookup(it){const k=key(it);if(tmdbCache[k]!==undefined)return tmdbCache[k];if(!CONFIG.tmdbKey)return null;
+  const kind=it[3]==='t'?'tv':'movie';
+  const u=`https://api.themoviedb.org/3/search/${kind}?api_key=${CONFIG.tmdbKey}&query=${encodeURIComponent(tmdbQuery(it))}&${kind==='tv'?'first_air_date_year':'year'}=${it[1].slice(0,4)}`;
+  const j=await(await fetch(u)).json();let r=j.results&&j.results[0];
+  if(!r){const j2=await(await fetch(u.replace(/&(first_air_date_year|year)=\d{4}/,''))).json();r=j2.results&&j2.results[0]}
+  const v=r?{id:kind+'/'+r.id,poster:r.poster_path?'https://image.tmdb.org/t/p/w342'+r.poster_path:null}:null;
+  tmdbCache[k]=v;store.set('catchup.tmdb',tmdbCache);return v}
+async function providers(it){const k=key(it),c=provCache[k];if(c&&Date.now()-c.at<7*864e5)return c;
+  const t=await tmdbLookup(it);if(!t)return null;
+  const j=await(await fetch(`https://api.themoviedb.org/3/${t.id}/watch/providers?api_key=${CONFIG.tmdbKey}`)).json();const us=j.results&&j.results.US;
+  const seen=new Set();const names=us?[...(us.flatrate||[]),...(us.free||[]),...(us.ads||[])].map(p=>p.provider_name.replace(/ Amazon Channel| Apple TV Channel/,'')).filter(n=>!seen.has(n)&&seen.add(n)).slice(0,5):[];
+  const r={at:Date.now(),link:us?us.link:null,names};provCache[k]=r;store.set('catchup.prov',provCache);return r}
 const inflight=new Set();let queue=[],running=0;
 function loadPosters(f,idxs){
   idxs.forEach(i=>{const it=f.items[i],k=key(it);if(posterCache[k]!==undefined||inflight.has(k))return;inflight.add(k);queue.push({f,i,k})});
@@ -659,9 +791,11 @@ function loadPosters(f,idxs){
 function pump(){
   while(running<6&&queue.length){const job=queue.shift();running++;
     const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);
-    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(job.k.replace(/ /g,'_')),{signal:ctl.signal,headers:{Accept:'application/json'}})
-      .then(r=>r.ok?r.json():null)
-      .then(j=>{const u=j&&j.thumbnail&&j.thumbnail.source?j.thumbnail.source.replace(/\/(\d+)px-/,'/500px-'):null;posterCache[job.k]=u;store.set('catchup.posters',posterCache);if(u)paint(job.f,job.i,u)})
+    const wiki=()=>fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(job.k.replace(/ /g,'_')),{signal:ctl.signal,headers:{Accept:'application/json'}})
+      .then(r=>r.ok?r.json():null).then(j=>j&&j.thumbnail&&j.thumbnail.source?j.thumbnail.source.replace(/\/(\d+)px-/,'/500px-'):null);
+    const it=job.f.items[job.i];
+    (CONFIG.tmdbKey?tmdbLookup(it).then(t=>t&&t.poster?t.poster:wiki()).catch(wiki):wiki())
+      .then(u=>{posterCache[job.k]=u;store.set('catchup.posters',posterCache);if(u)paint(job.f,job.i,u)})
       .catch(()=>{})
       .finally(()=>{clearTimeout(to);inflight.delete(job.k);running--;pump()});
   }
@@ -673,6 +807,81 @@ function paint(f,i,u){
       const fb=el.querySelector('.fallback');if(fb){const c=img.cloneNode();fb.replaceWith(c)}});
   };img.src=u;
 }
+
+/* ---------- share cards ----------
+   A 1080×1920 story-sized card drawn on canvas: wordmark, franchise, a window of the poster wall around
+   your position, and the count. Shared with the native share sheet where it exists, else shown to save. */
+function loadImg(u){return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u})}
+function wrapText(ctx,text,maxW,maxLines){const words=text.split(' '),lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}
+  if(cur)lines.push(cur);
+  if(lines.length>maxLines){let last=lines.slice(maxLines-1).join(' ');while(last.length>1&&ctx.measureText(last+'…').width>maxW)last=last.slice(0,-1).trimEnd();lines.length=maxLines;lines[maxLines-1]=last+'…'}
+  return lines}
+function fitFont(ctx,text,maxW,maxLines,size,min,face){for(let s=size;s>=min;s-=8){ctx.font=`900 ${s}px ${face}`;const ok=text.split(' ').every(w=>ctx.measureText(w).width<=maxW)&&wrapText(ctx,text,maxW,99).length<=maxLines;if(ok)return s}ctx.font=`900 ${min}px ${face}`;return min}
+async function shareCard(fid){const f=byId[fid],m=activeMarathon(fid),x=m?mInfo(m):null,idx=order(f,'story'),d=doneCount(f),tot=f.items.length;
+  toast('Making your card…');
+  try{await Promise.all([document.fonts.load('900 120px "Big Shoulders Display"'),document.fonts.load('600 36px "Archivo"'),document.fonts.load('700 36px "Big Shoulders Display"')])}catch(e){}
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
+  const cs=getComputedStyle(document.documentElement),col=n=>cs.getPropertyValue(n).trim();
+  const BG='#120405',INK='#f3e7d3',MUTED='#b39c87',RED='#e2262e',MUSTARD='#f2b705';
+  ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  ctx.textBaseline='alphabetic';ctx.font='900 72px "Big Shoulders Display", Impact, sans-serif';ctx.fillStyle=INK;ctx.fillText('CATCH',80,170);const cw=ctx.measureText('CATCH').width;ctx.fillStyle=RED;ctx.fillText('UP',80+cw,170);
+  ctx.font='600 30px Archivo, Helvetica, sans-serif';ctx.fillStyle=MUTED;ctx.textAlign='right';ctx.fillText((x&&x.finished?'MARATHON FINISHED':'STORY ORDER'),W-80,166);ctx.textAlign='left';
+  ctx.fillStyle=INK;const FACE='"Big Shoulders Display", Impact, sans-serif';const fs=fitFont(ctx,f.name.toUpperCase(),W-160,2,128,72,FACE);const lines=wrapText(ctx,f.name.toUpperCase(),W-160,2);let y=200+fs;lines.forEach(l=>{ctx.fillText(l,80,y);y+=fs*0.92});
+  const nx=nextUp(f),nxPos=nx>=0?idx.indexOf(nx):idx.length;const start=Math.max(0,Math.min(nxPos-7,idx.length-12));const win=idx.slice(start,start+12);
+  const cols=4,pw=215,ph=322,gap=20,gx=80,gy=Math.max(y-fs*0.92+40,520);
+  const imgs=await Promise.all(win.map(i=>{const u=posterCache[key(f.items[i])];return u?loadImg(u):Promise.resolve(null)}));
+  win.forEach((i,n)=>{const it=f.items[i],cx=gx+(n%cols)*(pw+gap),cy=gy+Math.floor(n/cols)*(ph+gap),done=isDone(f,i),im=imgs[n];
+    ctx.save();ctx.beginPath();ctx.roundRect(cx,cy,pw,ph,6);ctx.clip();
+    if(im){const r=Math.max(pw/im.width,ph/im.height);ctx.drawImage(im,cx+(pw-im.width*r)/2,cy+(ph-im.height*r)/2,im.width*r,im.height*r)}
+    else{const g=ctx.createLinearGradient(cx,cy,cx+pw,cy+ph);g.addColorStop(0,`hsl(${f.hue} 55% 24%)`);g.addColorStop(1,`hsl(${f.hue+18} 60% 12%)`);ctx.fillStyle=g;ctx.fillRect(cx,cy,pw,ph);
+      ctx.fillStyle=INK;ctx.font='900 34px "Big Shoulders Display", Impact, sans-serif';const tl=wrapText(ctx,it[0].toUpperCase(),pw-28,4);let ty=cy+ph-20-(tl.length-1)*34;tl.forEach(l=>{ctx.fillText(l,cx+14,ty);ty+=34})}
+    if(!done){ctx.fillStyle='rgba(18,4,5,.72)';ctx.fillRect(cx,cy,pw,ph)}
+    ctx.restore();
+    ctx.fillStyle=done?MUSTARD:INK;ctx.fillRect(cx,cy,56,44);ctx.fillStyle=BG;ctx.font='900 34px "Big Shoulders Display", Impact, sans-serif';ctx.textAlign='center';ctx.fillText(String(start+n+1),cx+28,cy+33);ctx.textAlign='left';
+    if(i===nx&&!(x&&x.finished)){ctx.strokeStyle=MUSTARD;ctx.lineWidth=6;ctx.strokeRect(cx+3,cy+3,pw-6,ph-6)}});
+  const by=gy+3*(ph+gap)+16;
+  ctx.fillStyle=INK;ctx.font='900 170px "Big Shoulders Display", Impact, sans-serif';ctx.fillText(String(d),80,by+150);const dw=ctx.measureText(String(d)).width;
+  ctx.fillStyle=MUTED;ctx.font='700 90px "Big Shoulders Display", Impact, sans-serif';ctx.fillText('/'+tot,80+dw+10,by+150);
+  ctx.fillStyle='#260a0d';ctx.fillRect(560,by+112,440,14);ctx.fillStyle=x&&x.finished?MUSTARD:RED;ctx.fillRect(560,by+112,440*d/tot,14);
+  ctx.fillStyle=MUTED;ctx.font='600 30px Archivo, Helvetica, sans-serif';ctx.textAlign='right';
+  ctx.fillText(x?(x.finished?`${x.total} titles in ${Math.max(1,x.elapsed)} days`:`${x.left} to go · ${Math.max(0,x.daysLeft)} days left`):(nx>=0?'Up next: '+f.items[nx][0]:'Caught up'),1000,by+92);ctx.textAlign='left';
+  ctx.fillStyle=MUTED;ctx.font='600 28px Archivo, Helvetica, sans-serif';ctx.fillText(CONFIG.siteShort,80,H-56);
+  c.toBlob(async blob=>{if(!blob){toast("Couldn't make the card");return}
+    const file=new File([blob],'catchup-'+f.id+'.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Catchup',text:`${f.name}: ${d}/${tot} · ${CONFIG.site}`});buzz([10,30,10]);return}catch(e){if(e&&e.name==='AbortError')return}}
+    const url=URL.createObjectURL(blob);sheetRef=null;sheetRender=null;
+    $('#sheetBody').innerHTML=`<div class="grab"></div><button class="close" id="shClose" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div class="sharebox"><span class="cap">Your card</span><img src="${url}" alt="Catchup progress card for ${esc(f.name)}"><div class="actions"><a class="btn primary" href="${url}" download="catchup-${f.id}.png">Save image</a><button class="btn" id="copyLink">Copy link</button></div><p class="help">On a phone, press and hold the image to save or share it.</p></div>`;
+    document.body.classList.add('sheet-open');
+    $('#copyLink').onclick=()=>{const done=()=>toast('Link copied');try{navigator.clipboard.writeText(CONFIG.site).then(done).catch(()=>fallbackCopy(CONFIG.site,done))}catch(e){fallbackCopy(CONFIG.site,done)}}},'image/png')}
+
+/* ---------- Netflix import ----------
+   Netflix → Account → Profile → Viewing activity → Download all gives a CSV of "Title","Date".
+   Series rows look like "Show: Season 1: Episode title"; the show name is matched. */
+const norm=s=>s.toLowerCase().replace(/\(\d{4}\)/g,'').replace(/[’'"]/g,'').replace(/&/g,'and').replace(/\b(part|pt)\.?\s+(\d)/g,'part $2').replace(/[^a-z0-9]+/g,' ').trim();
+let titleIndex=null;
+function buildIndex(){if(titleIndex)return;titleIndex=new Map();F.forEach(f=>f.items.forEach((it,i)=>{const ks=new Set([norm(it[0]),norm(it[4]||'')]);
+  const m=it[0].match(/^(.*?)\s*\(\d{4}\)$/);if(m)ks.add(norm(m[1]));
+  ks.forEach(k=>{if(!k)return;if(!titleIndex.has(k))titleIndex.set(k,[]);titleIndex.get(k).push({f,i})})}))}
+function parseNetflix(text){const rows=[];text.split(/\r?\n/).forEach(line=>{if(!line.trim())return;const m=line.match(/^"((?:[^"]|"")*)","((?:[^"]|"")*)"/);let t=m?m[1].replace(/""/g,'"'):line.split(',')[0];if(/^title$/i.test(t))return;
+  t=t.split(/: (Season|Limited Series|Series|Part|Volume|Book|Chapter|Collection|Episode) \d+/i)[0].split(/: (Limited Series|Miniseries)$/i)[0];rows.push(t)});return rows}
+function openImportSheet(){sheetRef=null;sheetRender=null;
+  $('#sheetBody').innerHTML=`<div class="grab"></div><button class="close" id="shClose" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <span class="cap">Import</span><h3 class="d">Netflix history<small>Auto-check everything you've already seen</small></h3>
+    <p class="help">Netflix lets you download your viewing history as a file. On netflix.com go to <b>Account → Profiles → your profile → Viewing activity → Download all</b>, then choose that file here. Nothing leaves your device.</p>
+    <div class="actions"><label class="btn primary" for="nfFile">Choose the CSV file</label><input type="file" id="nfFile" accept=".csv,text/csv" hidden></div>`;
+  document.body.classList.add('sheet-open');buzz(6);
+  $('#nfFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>reviewImport(parseNetflix(String(rd.result)));rd.readAsText(file)})}
+function reviewImport(rows){buildIndex();const found=new Map(),skipped=new Set();
+  rows.forEach(t=>{const hits=titleIndex.get(norm(t));if(!hits)return;hits.forEach(({f,i})=>{const k=f.id+':'+i;if(isDone(f,i)){skipped.add(k);return}found.set(k,{f,i})})});
+  const list=[...found.values()].sort((a,b)=>a.f.name.localeCompare(b.f.name)||order(a.f).indexOf(a.i)-order(b.f).indexOf(b.i));
+  $('#sheetBody').innerHTML=`<div class="grab"></div><button class="close" id="shClose" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <span class="cap">Import</span><h3 class="d">${list.length?list.length+' matches':'No new matches'}<small>${rows.length} rows read${skipped.size?' · '+skipped.size+' already marked':''}</small></h3>
+    ${list.length?`<p class="help">Uncheck anything you don't want marked.</p><div class="nf-list">${list.map(({f,i})=>`<label><input type="checkbox" checked data-k="${f.id}:${i}"><b>${esc(f.items[i][0])}</b><span>${esc(f.name)}</span></label>`).join('')}</div>
+    <div class="actions"><button class="btn primary" id="nfApply">Mark ${list.length} watched</button></div>`:`<p class="help">Either these titles aren't in Catchup's franchises yet, or you've marked them already. Check the file is the one Netflix sent.</p>`}`;
+  const btn=$('#nfApply');if(btn)btn.onclick=()=>{const before=snapshot();let n=0;document.querySelectorAll('.nf-list input:checked').forEach(cb=>{const[a,b]=cb.dataset.k.split(':');setWatched(byId[a],+b,true);n++});
+    buzz([12,40,12,40,24]);closeSheet();toast(`Marked ${n} watched from Netflix`,()=>{watched=before;store.set('catchup.watched',watched);refresh()});refresh()}}
 
 /* ---------- boot ---------- */
 stats();
